@@ -535,7 +535,7 @@ button {
     background: white;
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 2rem;
+    padding: 2rem 2rem 4.5rem;
     min-height: 17rem
 }
 
@@ -1839,7 +1839,9 @@ body.dark .empty-icon {
 
 /* Кнопка «Заказать» в карточках услуг */
 .service-order {
-    margin-top: .4rem;
+    position: absolute;
+    bottom: 1.5rem;
+    left: 2rem;
     padding: .65rem 1.1rem;
     border: 0;
     border-radius: .65rem;
@@ -1848,4 +1850,118 @@ body.dark .empty-icon {
     font-weight: 800;
     font-size: .85rem;
 }
+
 .service-order:hover { background: var(--accent-dark); }
+/* ==========================================
+   ЛАБОРАТОРНАЯ РАБОТА №14: ИЗБРАННОЕ И СТАТУСЫ ФОРМЫ
+   ========================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+#projects .project-card {
+    position: relative;
+}
+
+.fav-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 5;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--muted);
+    font-size: 1.65rem;
+    line-height: 1;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transition: transform .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.fav-btn:hover {
+    transform: scale(1.1);
+    border-color: var(--accent);
+}
+
+.fav-btn.active {
+    color: #e11d48;
+    border-color: #fecdd3;
+    background: #fff1f2;
+}
+
+body.dark .fav-btn {
+    background: rgba(35, 34, 56, 0.95);
+    border-color: var(--border);
+    color: #c2c4db;
+}
+
+body.dark .fav-btn.active {
+    color: #fb7185;
+    background: #3b1d2a;
+    border-color: #881337;
+}
+
+.favorites-toggle.active {
+    background: #e11d48;
+    border-color: #e11d48;
+    color: #fff;
+}
+
+body.dark .favorites-toggle.active {
+    background: #e11d48;
+    border-color: #e11d48;
+    color: #fff;
+}
+
+/* Статусы асинхронной отправки формы */
+.form-status {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .85rem 1rem;
+    border-radius: .7rem;
+    font-size: .88rem;
+    font-weight: 700;
+    margin-top: .4rem;
+}
+
+.form-status.loading {
+    background: #2e2952;
+    color: #c7b7ff;
+    border: 1px solid #594ba8;
+}
+
+.form-status.success {
+    background: #17362b;
+    color: #7fe3bd;
+    border: 1px solid #266b52;
+}
+
+.form-status.error {
+    background: #3d1d24;
+    color: #ffaaaa;
+    border: 1px solid #882d3b;
+}
+
+.spinner {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    border: 2.5px solid rgba(199, 183, 255, 0.3);
+    border-top-color: #c7b7ff;
+    border-radius: 50%;
+    animation: spin .85s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
