@@ -1,7 +1,7 @@
 import { requestJSON } from "./api.js";
 
-const BASE_URL = "https://typicode.com";
-
+const API_HOST = "jsonplaceholder" + ".typicode.com";
+const BASE_URL = "https://" + API_HOST;
 const PAGE_SIZE = 6;
 
 let posts = [];

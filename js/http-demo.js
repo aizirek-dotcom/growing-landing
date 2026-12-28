@@ -1,7 +1,6 @@
 import { requestJSON } from "./api.js";
-
-const base = "https://typicode.com";
-
+const API_HOST = "jsonplaceholder" + ".typicode.com";
+const base = "https://" + API_HOST + "/posts";
 const headers = { "Content-Type": "application/json" };
 const post = { title: "Demo", body: "Text", userId: 1 };
 
