@@ -18,3 +18,24 @@ async function init() {
 }
 
 init().catch(console.error);
+const visitorInput = document.querySelector("#visitor-name");
+const greetBtn = document.querySelector("#greet-button");
+const greetingMsg = document.querySelector("#greeting-message");
+
+if (visitorInput && greetBtn && greetingMsg) {
+    visitorInput.disabled = false;
+    greetBtn.disabled = false;
+
+    const handleGreet = () => {
+        const name = visitorInput.value.trim();
+        greetingMsg.textContent = name
+            ? `Привет, ${name}! 👋`
+            : "Привет, будущий разработчик! 👋";
+        if (!name) visitorInput.focus();
+    };
+
+    greetBtn.addEventListener("click", handleGreet);
+    visitorInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") handleGreet();
+    });
+}
