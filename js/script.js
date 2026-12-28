@@ -527,6 +527,8 @@ function prevSlide() {
 }
 
 // Задание 15. Подключение кнопок и первичная отрисовка
+
+
 // Задания 09–10 (ЛР №14). Автоматический слайдер, управление таймером и кнопки
 const prevBtn = document.querySelector("#prev-review");
 const nextBtn = document.querySelector("#next-review");
@@ -1183,22 +1185,61 @@ phoneInput.addEventListener("input", () => {
     phoneInput.value = formatPhone(phoneInput.value);
 });
 
-// Задание 05 (ЛР №14). Сохранение и восстановление черновика сообщения
+// Задание 05 (ЛР №14). Сохранение и восстановление черновика всей формы
+const DRAFT_KEY = "draft";
+
 function updateMessageCounter() {
     if (messageCount && messageInput) {
         messageCount.textContent = String(messageInput.value.length);
     }
 }
 
-if (messageInput) {
-    messageInput.value = localStorage.getItem("draft") ?? "";
-    updateMessageCounter();
-
-    messageInput.addEventListener("input", () => {
-        updateMessageCounter();
-        localStorage.setItem("draft", messageInput.value);
-    });
+function saveDraft() {
+    const draft = {
+        name: nameInput.value,
+        email: emailInput.value,
+        phone: phoneInput.value,
+        service: serviceSelect.value,
+        message: messageInput.value,
+        agree: agreeInput.checked
+    };
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
 }
+
+function loadDraft() {
+    const raw = localStorage.getItem(DRAFT_KEY);
+    if (!raw) {
+        updateMessageCounter();
+        return;
+    }
+
+    try {
+        const saved = JSON.parse(raw);
+        if (saved && typeof saved === "object") {
+            if (typeof saved.name === "string") nameInput.value = saved.name;
+            if (typeof saved.email === "string") emailInput.value = saved.email;
+            if (typeof saved.phone === "string") phoneInput.value = formatPhone(saved.phone);
+            if (typeof saved.service === "string") serviceSelect.value = saved.service;
+            if (typeof saved.message === "string") messageInput.value = saved.message;
+            if (typeof saved.agree === "boolean") agreeInput.checked = saved.agree;
+        }
+    } catch {
+        // Совместимость, если в localStorage остался старый текстовый черновик
+        messageInput.value = raw;
+    }
+
+    updateMessageCounter();
+}
+
+loadDraft();
+
+contactForm.addEventListener("input", () => {
+    updateMessageCounter();
+    saveDraft();
+});
+
+contactForm.addEventListener("change", saveDraft);
+
 
 // Сброс всех стилей и ошибок формы
 function clearValidation() {
@@ -1282,12 +1323,10 @@ contactForm.addEventListener("submit", async (event) => {
     sending = true;
     setState("loading", "Отправляем заявку...");
 
-    try {
+         try {
         const result = await sendForm(Math.random() > 0.3);
-        contactForm.reset();
-        clearValidation();
+        saveDraft();
         updateMessageCounter();
-        localStorage.removeItem("draft");
         setState("success", `${result} (${data.name})`);
     } catch (err) {
         setState("error", err.message);
@@ -1297,7 +1336,7 @@ contactForm.addEventListener("submit", async (event) => {
     }
 });
 
-// Связь карточек услуг с формой (из ЛР №13 + сохранение в черновик)
+// Связь карточек услуг с формой (из ЛР №13 + сохранение всей формы в черновик)
 function orderService(serviceValue) {
     serviceSelect.value = serviceValue;
     if (serviceSelect.value !== serviceValue) return;
@@ -1305,7 +1344,7 @@ function orderService(serviceValue) {
     const serviceName = serviceSelect.options[serviceSelect.selectedIndex].text;
     messageInput.value = `Здравствуйте! Хочу заказать: ${serviceName}.`;
     updateMessageCounter();
-    localStorage.setItem("draft", messageInput.value);
+    saveDraft();
 
     clearResult(serviceSelect, serviceError);
     clearResult(messageInput, messageError);
@@ -1313,3 +1352,4 @@ function orderService(serviceValue) {
     contactForm.scrollIntoView({ behavior: "smooth", block: "start" });
     nameInput.focus({ preventScroll: true });
 }
+

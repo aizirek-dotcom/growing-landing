@@ -6,7 +6,8 @@
     <meta name="description" content="Учебный проект Growing Landing — портфолио веб-разработчика">
     <title>Growing Landing — портфолио</title>
     <link rel="stylesheet" href="css/styles.css">
-    <script src="js/script.js" defer></script>
+    <script type="module" src="./js/main.js"></script>
+
 
 
 </head>
@@ -18,7 +19,8 @@
         <label class="burger" for="nav-toggle"
                aria-label="Открыть или закрыть меню"><span></span><span></span><span></span></label>
         <nav class="nav" aria-label="Основная навигация">
-            <a href="#about">Обо мне</a><a href="#services">Услуги</a><a href="#projects">Проекты</a><a href="#contact">Контакты</a>
+            <a href="#about">Обо мне</a><a href="#services">Услуги</a><a href="#projects">Проекты</a><a href="#contact">Контакты</a><a href="#blog">Blog</a>
+
         </nav>
         <button class="theme-toggle" type="button" id="theme-toggle"  title="Реализуем на лекции №9"
                 aria-label="Переключить тему">☾
@@ -97,20 +99,10 @@
                     <h2>Что я могу <em>создать.</em></h2></div>
                 <p class="section-intro">Пока карточки статические. Позже будем управлять содержимым с помощью
                     JavaScript.</p></div>
-            <div class="cards" id="services-list">
-                <article class="service-card"><span class="service-icon">◈</span><span class="card-number">01</span>
-                    <h3>Лендинги</h3>
-                    <p>Современные одностраничные сайты с понятной структурой.</p><span class="card-arrow">↗</span>
-                </article>
-                <article class="service-card"><span class="service-icon">▦</span><span class="card-number">02</span>
-                    <h3>Адаптивная вёрстка</h3>
-                    <p>Аккуратные интерфейсы для телефона, планшета и компьютера.</p><span class="card-arrow">↗</span>
-                </article>
-                <article class="service-card"><span class="service-icon">⌘</span><span class="card-number">03</span>
-                    <h3>Интерактивность</h3>
-                    <p>Кнопки, формы и динамические элементы — скоро на JavaScript.</p><span class="card-arrow">↗</span>
-                </article>
-            </div>
+                        <p class="section-status" id="services-status" role="status" hidden></p>
+            <button class="button button-outline" id="services-retry" type="button" hidden>Повторить</button>
+            <div class="cards" id="services-list"></div>
+
         </div>
     </section>
 
@@ -167,8 +159,9 @@
 
         <p class="projects-count" id="count" aria-live="polite">Найдено 12 из 12 проектов · Показано 4</p>
 
+                <p class="section-status" id="projects-status" role="status" hidden></p>
+        <button class="button button-outline" id="projects-retry" type="button" hidden>Повторить</button>
         <div class="projects-grid" id="projects-list"></div>
-
         <div class="empty-state hidden" id="empty-state">
             <div class="empty-icon" aria-hidden="true">⌕</div>
             <h3>Проекты не найдены</h3>
@@ -234,7 +227,10 @@
                 <div><p class="section-label">06 / Отзывы</p>
                     <h2>Что говорят <em>обо мне.</em></h2></div>
                 <p class="section-intro">Подготовленный HTML-блок. На лекции №11 превратим его в слайдер.</p></div>
-            <div class="review-card" id="review-card">
+                   <p class="section-status" id="reviews-status" role="status" hidden></p>
+        <button class="button button-outline" id="reviews-retry" type="button" hidden>Повторить</button>
+
+                <div class="review-card" id="review-card">
                 <div class="review-stars" aria-label="Пять звёзд">★★★★★</div>
                 <blockquote id="review-text">«Аккуратный адаптивный сайт и приятный интерфейс. Отличная учебная
                     работа!»
@@ -252,6 +248,26 @@
             </div>
         </div>
     </section>
+        <section class="section container" id="blog">
+        <div class="section-heading">
+            <div>
+                <p class="section-label">06.1 / Blog</p>
+                <h2>Статьи и <em>заметки.</em></h2>
+            </div>
+            <p class="section-intro">Публикации, авторы и комментарии загружаются из REST API JSONPlaceholder.</p>
+        </div>
+        <div class="blog-controls">
+            <input id="blog-search" type="search" placeholder="Поиск по заголовку">
+            <select id="blog-author" aria-label="Автор"></select>
+        </div>
+        <p class="section-status" id="blog-status" role="status" hidden></p>
+        <button class="button button-outline" id="blog-retry" type="button" hidden>Повторить</button>
+        <div class="blog-grid" id="blog-list"></div>
+        <div class="projects-more">
+            <button class="button button-primary" id="blog-more" type="button">Показать ещё</button>
+        </div>
+    </section>
+
 
     <!-- Лекция №12: функции, параметры и return. Кнопка станет активной после JS-лабораторной. -->
     <section class="section container greeting-section" id="greeting-section">
@@ -309,16 +325,25 @@
     </label>
     <small class="field-error" id="agree-error" aria-live="polite"></small>
 
-    <button class="button button-primary" type="submit">Отправить сообщение ↗</button>
+       <div id="form-status" class="form-status" role="status" aria-live="polite" hidden>
+        <span class="spinner" hidden></span>
+        <span id="status-text"></span>
+    </div>
+
+    <button id="send-btn" class="button button-primary" type="submit">Отправить сообщение ↗</button>
     <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+
 </form>
         </div>
     </section>
 </main>
 <footer class="footer">
-    <div class="container footer-inner"><a class="brand" href="#top"><span class="brand-mark">G</span> grow<span
-            class="brand-dot">.</span>dev</a><span>Учебный проект · Growing Landing</span><a href="#top">Наверх ↑</a>
+    <div class="container footer-inner">
+        <a class="brand" href="#top"><span class="brand-mark">G</span> grow<span class="brand-dot">.</span>dev</a>
+        <span>Учебный проект · Growing Landing · Просмотров в сессии: <strong id="session-visits">1</strong></span>
+        <a href="#top">Наверх ↑</a>
     </div>
 </footer>
+
 </body>
 </html>

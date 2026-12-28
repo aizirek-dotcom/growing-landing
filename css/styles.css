@@ -1965,3 +1965,73 @@ body.dark .favorites-toggle.active {
         transform: rotate(360deg);
     }
 }
+[hidden] {
+    display: none !important;
+}
+
+.section-status {
+    margin: 16px 0;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid currentColor;
+}
+
+.section-status.error {
+    color: #c62828;
+}
+
+.blog-controls {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.blog-card {
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(128, 128, 128, 0.25);
+    overflow-wrap: anywhere;
+}
+
+.blog-author-name {
+    margin-top: 12px;
+    font-weight: 600;
+    opacity: 0.85;
+}
+
+.blog-comments-btn {
+    margin-top: 14px;
+}
+
+.blog-comments {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.blog-comment-item {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+@media (max-width: 1024px) {
+    .blog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .blog-controls,
+    .blog-grid {
+        grid-template-columns: 1fr;
+    }
+}

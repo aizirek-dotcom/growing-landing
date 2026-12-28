@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "Growing Landing",
+    "description": "Персональный сайт-портфолио с тёмной темой, аккордеоном и динамическими карточками.",
+    "category": "landing",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/project-1.png"
+  },
+  {
+    "id": 2,
+    "title": "Coffee House",
+    "description": "Атмосферный одностраничный сайт кофейни с меню, акциями и картой проезда.",
+    "category": "landing",
+    "technologies": ["HTML", "CSS"],
+    "rating": 4,
+    "year": 2024,
+    "image": "images/project-2.jpg"
+  },
+  {
+    "id": 3,
+    "title": "Nomad Travel",
+    "description": "Промо-страница авторских туров по Кыргызстану с галереей маршрутов.",
+    "category": "landing",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "rating": 5,
+    "year": 2025,
+    "image": "images/project-3.png"
+  },
+  {
+    "id": 4,
+    "title": "Design Conf",
+    "description": "Лендинг ежегодной конференции по веб-дизайну и фронтенд-разработке.",
+    "category": "landing",
+    "technologies": ["HTML", "CSS"],
+    "rating": 3,
+    "year": 2023,
+    "image": "images/project-4.jpg"
+  },
+  {
+    "id": 5,
+    "title": "TechStore",
+    "description": "Интернет-магазин гаджетов с выбором характеристик и расчётом стоимости заказа.",
+    "category": "shop",
+    "technologies": ["HTML", "CSS", "JavaScript", "React"],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/project-5.png"
+  },
+  {
+    "id": 6,
+    "title": "Flora Market",
+    "description": "Онлайн-витрина комнатных растений с карточками ухода и фильтром по размеру.",
+    "category": "shop",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "rating": 4,
+    "year": 2025,
+    "image": "images/project-6.jpg"
+  },
+  {
+    "id": 7,
+    "title": "BookShelf Shop",
+    "description": "Книжный интернет-магазин с подборками новинок и рейтингом читателей.",
+    "category": "shop",
+    "technologies": ["HTML", "CSS", "React"],
+    "rating": 4,
+    "year": 2024,
+    "image": "images/project-7.webp"
+  },
+  {
+    "id": 8,
+    "title": "Minimal Wear",
+    "description": "Каталог базовой одежды с адаптивной сеткой товаров и просмотром размеров.",
+    "category": "shop",
+    "technologies": ["HTML", "CSS"],
+    "rating": 3,
+    "year": 2023,
+    "image": "images/project-8.jpg"
+  },
+  {
+    "id": 9,
+    "title": "TaskFlow App",
+    "description": "Веб-приложение для планирования учебных задач и отслеживания прогресса по дням.",
+    "category": "app",
+    "technologies": ["HTML", "CSS", "JavaScript", "React"],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/project-9.png"
+  },
+  {
+    "id": 10,
+    "title": "Budget Tracker",
+    "description": "Калькулятор личных доходов и расходов с наглядной статистикой по категориям.",
+    "category": "app",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "rating": 4,
+    "year": 2025,
+    "image": "images/project-10.png"
+  },
+  {
+    "id": 11,
+    "title": "Weather Pulse",
+    "description": "Интерактивный виджет прогноза погоды с переключением городов и единиц измерения.",
+    "category": "app",
+    "technologies": ["HTML", "CSS", "JavaScript", "React"],
+    "rating": 5,
+    "year": 2025,
+    "image": "images/project-11.jpg"
+  },
+  {
+    "id": 12,
+    "title": "Quiz Master",
+    "description": "Тренажёр для самопроверки знаний по основам HTML, CSS и JavaScript.",
+    "category": "app",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "rating": 4,
+    "year": 2024,
+    "image": "images/project-12.jpg"
+  }
+]
