@@ -1,7 +1,13 @@
 const developer = {
-    name: "Aizirek",
+    name: "Айзирек",
+    profession: "JavaScript Developer",
+    age: 18,
+    city: "Бишкек",
+    email: "ayzirek.study@example.com",
+    phone: "+996700000000",
+    availability: "Открыт к новым проектам",
     skills: ["HTML5", "CSS3", "JavaScript", "Git", "Адаптивная вёрстка"],
-    monthsLearning: 6
+    monthsLearning: 4
 };
 
 function createSkillTag(skill) {
@@ -20,6 +26,39 @@ export function initAbout() {
         });
     }
 
+    const aboutPanel = document.querySelector(".about-panel");
+    if (aboutPanel) {
+        const oldDetails = aboutPanel.querySelector("#developer-details");
+        if (oldDetails) oldDetails.remove();
+
+        const details = document.createElement("div");
+        details.id = "developer-details";
+        details.className = "developer-details";
+
+        const lines = [
+            `Имя: ${developer.name}`,
+            `Профессия: ${developer.profession}`,
+            `Возраст: ${developer.age}`,
+            `Город: ${developer.city}`,
+            `Email: ${developer.email}`,
+            `Телефон: ${developer.phone}`,
+            developer.availability
+        ];
+
+        lines.forEach((text) => {
+            const p = document.createElement("p");
+            p.textContent = text;
+            details.appendChild(p);
+        });
+
+        aboutPanel.appendChild(details);
+    }
+
+    const availabilityLabel = document.querySelector("#availability-label");
+    if (availabilityLabel) {
+        availabilityLabel.textContent = developer.availability;
+    }
+
     const statExperience = document.getElementById("stat-experience");
     if (statExperience) {
         statExperience.textContent = String(developer.monthsLearning);
@@ -30,6 +69,7 @@ export function initAbout() {
         statSkills.textContent = String(developer.skills.length);
     }
 }
+
 import { initAbout } from "./about.js";
 import { initTheme } from "./theme.js";
 import { initFAQ } from "./faq.js";
