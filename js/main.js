@@ -1,3 +1,4 @@
+import { initAbout } from "./about.js";
 import { initTheme } from "./theme.js";
 import { initFAQ } from "./faq.js";
 import { initForm } from "./form.js";
@@ -8,6 +9,7 @@ import { loadBlog } from "./blog.js";
 
 async function init() {
     incrementSessionVisits();
+    initAbout();
     initTheme();
     initFAQ();
     initForm();
